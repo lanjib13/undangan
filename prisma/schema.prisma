@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum WishOrder {
+  asc
+  desc
+}
+
+model Guest {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(150)
+  whatsapp  String?  @db.VarChar(30)
+  slug      String   @unique @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  wishes    Wish[]
+
+  @@map("guests")
+}
+
+model Wish {
+  id        String   @id @default(uuid()) @db.Uuid
+  guestId   String   @map("guest_id") @db.Uuid
+  message   String   @db.VarChar(500)
+  isVisible Boolean  @default(true) @map("is_visible")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  guest     Guest    @relation(fields: [guestId], references: [id], onDelete: Cascade)
+
+  @@index([guestId], map: "idx_wishes_guest_id")
+  @@index([isVisible, createdAt(sort: Desc)], map: "idx_wishes_visible_created")
+  @@map("wishes")
+}
+
+model WeddingSettings {
+  id               String    @id @default(uuid()) @db.Uuid
+  singletonKey     Boolean   @unique @default(true) @map("singleton_key")
+  groomName        String    @default("") @map("groom_name") @db.VarChar(150)
+  brideName        String    @default("") @map("bride_name") @db.VarChar(150)
+  groomParents     String    @default("") @map("groom_parents") @db.VarChar(255)
+  brideParents     String    @default("") @map("bride_parents") @db.VarChar(255)
+  groomDescription String    @default("") @map("groom_description")
+  brideDescription String    @default("") @map("bride_description")
+  groomPhoto       String?   @map("groom_photo")
+  bridePhoto       String?   @map("bride_photo")
+  quoteText        String    @default("") @map("quote_text")
+  quoteSource      String    @default("") @map("quote_source") @db.VarChar(150)
+  invitationText   String    @default("") @map("invitation_text")
+  closingText      String    @default("") @map("closing_text")
+  akadAt           DateTime? @map("akad_at") @db.Timestamptz(6)
+  receptionAt      DateTime? @map("reception_at") @db.Timestamptz(6)
+  timezone         String    @default("Asia/Jakarta") @db.VarChar(64)
+  akadVenue        String    @default("") @map("akad_venue") @db.VarChar(255)
+  akadAddress      String    @default("") @map("akad_address")
+  akadMapsUrl      String?   @map("akad_maps_url")
+  receptionVenue   String    @default("") @map("reception_venue") @db.VarChar(255)
+  receptionAddress String    @default("") @map("reception_address")
+  receptionMapsUrl String?   @map("reception_maps_url")
+  coverImage       String?   @map("cover_image")
+  musicUrl         String?   @map("music_url")
+  giftEnabled      Boolean   @default(true) @map("gift_enabled")
+  giftTitle        String    @default("Tanda Kasih") @map("gift_title") @db.VarChar(150)
+  giftDescription  String    @default("") @map("gift_description")
+  giftBankAccounts Json      @default("[]") @map("gift_bank_accounts")
+  giftQrImage      String?   @map("gift_qr_image")
+  giftQrLabel      String    @default("QRIS") @map("gift_qr_label") @db.VarChar(100)
+  giftAddress      String    @default("") @map("gift_address")
+  wishOrder        WishOrder @default(desc) @map("wish_order")
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("wedding_settings")
+}
+
+model Gallery {
+  id        String   @id @default(uuid()) @db.Uuid
+  imageUrl  String   @map("image_url")
+  caption   String?  @db.VarChar(255)
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([sortOrder(sort: Asc), createdAt(sort: Asc)], map: "idx_gallery_sort_order")
+  @@map("gallery")
+}
+
+model RateLimit {
+  id          String   @id @default(uuid()) @db.Uuid
+  keyHash     String   @map("key_hash")
+  windowStart DateTime @map("window_start") @db.Timestamptz(6)
+  hitCount    Int      @default(1) @map("hit_count")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([keyHash, windowStart])
+  @@index([windowStart], map: "idx_rate_limits_window_start")
+  @@map("rate_limits")
+}
