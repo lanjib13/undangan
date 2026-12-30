@@ -16,7 +16,6 @@ import { formatEventDate } from "@/lib/utils/date";
 import { getShortDisplayName } from "@/lib/utils/names";
 import {
   BismillahCalligraphy,
-  RoyalCoupleMedallion,
   ScriptCoupleTitle,
 } from "./BotanicalOrnaments";
 import { ClosingSection } from "./ClosingSection";
@@ -334,13 +333,11 @@ function InvitationContent({
               </p>
             )}
 
-            <div data-desktop-bloom className="mt-4">
-              <RoyalCoupleMedallion
-                groomPhoto={settings.groomPhoto}
-                bridePhoto={settings.bridePhoto}
-                groomName={shortGroom}
-                brideName={shortBride}
-                size="lg"
+            <div data-desktop-bloom className="mt-3">
+              <img
+                src="/images/royal/couple-illustration.png"
+                alt={`${shortGroom} & ${shortBride}`}
+                className="mx-auto h-[280px] w-auto object-contain drop-shadow-[0_14px_26px_rgba(61,51,39,0.16)] xl:h-[320px]"
               />
             </div>
           </div>

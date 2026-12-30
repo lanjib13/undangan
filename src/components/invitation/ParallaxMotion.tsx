@@ -211,7 +211,7 @@ export function RevealOnScroll({
   delayMs = 0,
   yOffset = 44,
   variant = "fade-up",
-  once = false,
+  once = true,
   className = "",
   children,
 }: RevealOnScrollProps) {
@@ -243,7 +243,7 @@ export function RevealOnScroll({
         ease: MOTION_CONFIG.easeOut,
         scrollTrigger: {
           trigger: el,
-          start: "top 88%",
+          start: "top 95%",
           end: "bottom 12%",
           toggleActions: once
             ? "play none none none"

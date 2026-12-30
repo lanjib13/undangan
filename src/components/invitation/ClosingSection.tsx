@@ -97,11 +97,11 @@ export function ClosingSection({ settings }: ClosingSectionProps) {
         />
       </ParallaxLayer>
 
-      {/* Single clean full-width true-alpha flower hedge — ZERO max-h, ZERO object-cover */}
+      {/* Single clean full-width true-alpha flower hedge with horizontal bleed */}
       <ParallaxLayer
         speedY={-0.3}
         maxOffset={50}
-        className="pointer-events-none absolute inset-x-0 bottom-2 z-20"
+        className="pointer-events-none absolute -inset-x-4 bottom-2 z-20"
       >
         <img
           src="/images/parallax/bottom-garden-hedge.png"

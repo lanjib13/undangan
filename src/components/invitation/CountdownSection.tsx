@@ -54,8 +54,8 @@ export function CountdownSection({ settings }: CountdownSectionProps) {
           ease: MOTION_CONFIG.easeOut,
           scrollTrigger: {
             trigger: section,
-            start: "top 82%",
-            toggleActions: "play none none reverse",
+            start: "top 92%",
+            once: true,
             invalidateOnRefresh: true,
           },
         }

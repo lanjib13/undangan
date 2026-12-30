@@ -177,7 +177,7 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
           tl.fromTo(
             mountains,
             { yPercent: 0, scale: 1 },
-            { yPercent: 14, scale: 1.12, ease: "none" },
+            { yPercent: 8, scale: 1.08, ease: "none" },
             0
           );
         }
@@ -185,7 +185,7 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
           tl.fromTo(
             pendopo,
             { yPercent: 0, scale: 1 },
-            { yPercent: -10, scale: 1.16, ease: "none" },
+            { yPercent: -8, scale: 1.12, ease: "none" },
             0
           );
         }
@@ -193,7 +193,7 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
           tl.fromTo(
             canopy,
             { yPercent: 0, scale: 1 },
-            { yPercent: -26, scale: 1.06, ease: "none" },
+            { yPercent: -12, scale: 1.03, ease: "none" },
             0
           );
         }
@@ -202,9 +202,9 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
             gunL,
             {
               keyframes: [
-                { xPercent: -36, yPercent: -8, rotation: -6 },
-                { xPercent: -10, yPercent: -14, rotation: 2 },
-                { xPercent: -46, yPercent: -22, rotation: -9 },
+                { xPercent: -16, yPercent: -4, rotation: -3 },
+                { xPercent: -6, yPercent: -8, rotation: 1 },
+                { xPercent: -18, yPercent: -12, rotation: -4 },
               ],
               ease: "none",
             },
@@ -216,9 +216,9 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
             gunR,
             {
               keyframes: [
-                { xPercent: 36, yPercent: -8, rotation: 6 },
-                { xPercent: 10, yPercent: -14, rotation: -2 },
-                { xPercent: 46, yPercent: -22, rotation: 9 },
+                { xPercent: 16, yPercent: -4, rotation: 3 },
+                { xPercent: 6, yPercent: -8, rotation: -1 },
+                { xPercent: 18, yPercent: -12, rotation: 4 },
               ],
               ease: "none",
             },
@@ -229,12 +229,12 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
           tl.fromTo(
             hedge,
             { yPercent: 0, scale: 1 },
-            { yPercent: 16, scale: 1.1, ease: "none" },
+            { yPercent: -6, scale: 1.05, ease: "none" },
             0
           );
         }
       } else {
-        // Hero reverse fly-through
+        // Hero reverse fly-through — stays cleanly framed without vanishing
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: root.parentElement ?? root,
@@ -249,7 +249,7 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
           tl.fromTo(
             canopy,
             { yPercent: 0, scale: 1 },
-            { yPercent: -55, scale: 1.24, ease: "none" },
+            { yPercent: -35, scale: 1.12, ease: "none" },
             0
           );
         }
@@ -257,7 +257,7 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
           tl.fromTo(
             gunL,
             { xPercent: 0, rotation: 0, scale: 1 },
-            { xPercent: -90, rotation: -12, scale: 1.16, ease: "none" },
+            { xPercent: -48, rotation: -8, scale: 1.08, ease: "none" },
             0
           );
         }
@@ -265,7 +265,7 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
           tl.fromTo(
             gunR,
             { xPercent: 0, rotation: 0, scale: 1 },
-            { xPercent: 90, rotation: 12, scale: 1.16, ease: "none" },
+            { xPercent: 48, rotation: 8, scale: 1.08, ease: "none" },
             0
           );
         }
@@ -273,7 +273,7 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
           tl.fromTo(
             hedge,
             { yPercent: 0, scale: 1 },
-            { yPercent: 40, scale: 1.22, ease: "none" },
+            { yPercent: -12, scale: 1.08, ease: "none" },
             0
           );
         }
@@ -281,7 +281,7 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
           tl.fromTo(
             pendopo,
             { yPercent: 0, scale: 1 },
-            { yPercent: -10, scale: 1.2, ease: "none" },
+            { yPercent: -10, scale: 1.14, ease: "none" },
             0
           );
         }
@@ -289,7 +289,7 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
           tl.fromTo(
             mountains,
             { yPercent: 0, scale: 1 },
-            { yPercent: 18, scale: 1.12, ease: "none" },
+            { yPercent: 12, scale: 1.08, ease: "none" },
             0
           );
         }
@@ -312,10 +312,10 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
       const movers = [
         makeMover("mountains", 8),
         makeMover("pendopo", 14),
-        makeMover("canopy", 16),
-        makeMover("gunungan-l", 24),
-        makeMover("gunungan-r", 24),
-        makeMover("hedge", 32),
+        makeMover("canopy", 14),
+        makeMover("gunungan-l", 16),
+        makeMover("gunungan-r", 16),
+        makeMover("hedge", 18),
       ].filter((m): m is NonNullable<typeof m> => m !== null);
 
       const onPointerMove = (e: PointerEvent) => {
@@ -462,11 +462,11 @@ export function ParallaxStage({ variant, replayKey = 0 }: ParallaxStageProps) {
         className="absolute inset-0 z-[14] bg-[radial-gradient(ellipse_58%_54%_at_50%_46%,rgba(255,253,248,0.92)_0%,rgba(252,251,247,0.52)_55%,transparent_88%)] opacity-0"
       />
 
-      {/* Plane 5: Single clean full-width true-alpha flower hedge (NEVER max-h, NEVER object-cover) */}
+      {/* Plane 5: Single clean full-width true-alpha flower hedge with horizontal bleed */}
       <div
         data-scroll="hedge"
-        className={`absolute inset-x-0 z-[18] origin-bottom will-change-transform ${
-          isDesktop ? "-bottom-20 xl:-bottom-28" : "bottom-3"
+        className={`absolute z-[18] origin-bottom will-change-transform ${
+          isDesktop ? "-bottom-20 -inset-x-10 xl:-bottom-28" : "-inset-x-4 bottom-3"
         }`}
       >
         <div

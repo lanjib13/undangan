@@ -6,10 +6,7 @@ import type { PublicSettings } from "@/types/api";
 import { getGsap, MOTION_CONFIG } from "@/lib/motion/gsap";
 import { formatEventDate } from "@/lib/utils/date";
 import { getShortDisplayName } from "@/lib/utils/names";
-import {
-  RoyalCoupleMedallion,
-  ScriptCoupleTitle,
-} from "./BotanicalOrnaments";
+import { ScriptCoupleTitle } from "./BotanicalOrnaments";
 import { ParallaxStage } from "./ParallaxStage";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 
@@ -83,13 +80,13 @@ export function HeroSection({ settings, replayKey = 0 }: HeroSectionProps) {
         wrap,
         { opacity: 1, y: 0, scale: 1 },
         {
-          opacity: 0,
-          y: -55,
-          scale: 0.92,
+          opacity: 0.25,
+          y: -40,
+          scale: 0.96,
           ease: "none",
           scrollTrigger: {
             trigger: section,
-            start: "25% top",
+            start: "45% top",
             end: "bottom top",
             scrub: MOTION_CONFIG.scrubTight,
             invalidateOnRefresh: true,
@@ -157,14 +154,12 @@ export function HeroSection({ settings, replayKey = 0 }: HeroSectionProps) {
             </p>
           )}
 
-          {/* Lower-center antique-gold oval couple medallion floating above the Pendopo */}
-          <div data-bloom className="mt-3">
-            <RoyalCoupleMedallion
-              groomPhoto={settings.groomPhoto}
-              bridePhoto={settings.bridePhoto}
-              groomName={shortGroom}
-              brideName={shortBride}
-              size="sm"
+          {/* Full transparent watercolor Javanese couple illustration — zero background box */}
+          <div data-bloom className="mt-2">
+            <img
+              src="/images/royal/couple-illustration.png"
+              alt={`${shortGroom} & ${shortBride}`}
+              className="mx-auto h-[230px] w-auto object-contain drop-shadow-[0_10px_22px_rgba(61,51,39,0.16)] sm:h-[255px]"
             />
           </div>
         </div>
