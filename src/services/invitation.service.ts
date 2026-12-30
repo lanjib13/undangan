@@ -39,7 +39,7 @@ export const FALLBACK_PUBLIC_SETTINGS: PublicSettings = {
   receptionAddress: "Jl. Kemang Timur No. 28, Mampang Prapatan, Jakarta Selatan",
   receptionMapsUrl: "https://maps.google.com/?q=-6.2654,106.8195",
   coverImage: "/images/cover-sacred.jpg",
-  musicUrl: null,
+  musicUrl: "https://youtu.be/-T224EbEZpU?si=gDCmyjctzF56PMd8",
   giftEnabled: true,
   giftTitle: "Tanda Kasih",
   giftDescription:

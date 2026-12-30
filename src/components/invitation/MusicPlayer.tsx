@@ -21,7 +21,7 @@ export function MusicPlayer({
       onClick={onToggle}
       aria-label={isPlaying ? "Jeda musik latar" : "Putar musik latar"}
       title={isPlaying ? "Jeda musik" : "Putar musik"}
-      className="fixed bottom-5 left-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-gold/65 bg-ivory/94 text-gold-deep shadow-lg backdrop-blur-md transition-transform hover:scale-105 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+      className="fixed bottom-5 left-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-gold/65 bg-ivory/94 text-gold-deep shadow-lg backdrop-blur-md transition-transform hover:scale-105 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
     >
       <Disc3
         className={`h-6 w-6 opacity-90 ${isPlaying ? "animate-spin-slow" : ""}`}

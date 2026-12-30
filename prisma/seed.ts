@@ -23,6 +23,7 @@ const DEFAULT_SETTINGS_DATA = {
   groomPhoto: "/images/groom-dummy.jpg",
   bridePhoto: "/images/bride-dummy.jpg",
   coverImage: "/images/cover-sacred.jpg",
+  musicUrl: "https://youtu.be/-T224EbEZpU?si=gDCmyjctzF56PMd8",
   quoteText:
     "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.",
   quoteSource: "QS. Ar-Rum Ayat 21",

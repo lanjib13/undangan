@@ -15,6 +15,10 @@ import { getGsap, MOTION_CONFIG, refreshScrollTriggers } from "@/lib/motion/gsap
 import { formatEventDate } from "@/lib/utils/date";
 import { getShortDisplayName } from "@/lib/utils/names";
 import {
+  BackgroundMusicController,
+  type BackgroundMusicHandle,
+} from "./BackgroundMusicController";
+import {
   BismillahCalligraphy,
   ScriptCoupleTitle,
 } from "./BotanicalOrnaments";
@@ -75,7 +79,7 @@ function InvitationContent({
   const [replayKey, setReplayKey] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeChapter, setActiveChapter] = useState("hero");
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const musicRef = useRef<BackgroundMusicHandle | null>(null);
   const desktopCardRef = useRef<HTMLDivElement | null>(null);
   const desktopBloomRef = useRef<HTMLDivElement | null>(null);
 
@@ -186,31 +190,10 @@ function InvitationContent({
     return () => ctx.revert();
   }, [motionEnabled]);
 
-  // Sync audio play/pause state
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const onPlay = () => setIsPlaying(true);
-    const onPause = () => setIsPlaying(false);
-    audio.addEventListener("play", onPlay);
-    audio.addEventListener("pause", onPause);
-    return () => {
-      audio.removeEventListener("play", onPlay);
-      audio.removeEventListener("pause", onPause);
-    };
-  }, []);
-
-  // SRS-INV-06: Music plays ONLY after guest presses "Buka Undangan"
-  async function handleOpenInvitation() {
+  // Attempt immediate music playback when guest presses "Buka Undangan"
+  function handleOpenInvitation() {
     onOpen();
-    if (settings.musicUrl && audioRef.current) {
-      try {
-        await audioRef.current.play();
-        setIsPlaying(true);
-      } catch {
-        setIsPlaying(false);
-      }
-    }
+    musicRef.current?.play();
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: "instant" });
       refreshScrollTriggers();
@@ -222,20 +205,8 @@ function InvitationContent({
     setReplayKey((prev) => prev + 1);
   }
 
-  async function handleToggleMusic() {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.paused) {
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch {
-        setIsPlaying(false);
-      }
-    } else {
-      audio.pause();
-      setIsPlaying(false);
-    }
+  function handleToggleMusic() {
+    musicRef.current?.toggle();
   }
 
   const navItems = [
@@ -248,15 +219,11 @@ function InvitationContent({
 
   return (
     <div className="min-h-screen w-full bg-ivory">
-      {settings.musicUrl && (
-        <audio
-          ref={audioRef}
-          src={settings.musicUrl}
-          loop
-          preload="none"
-          aria-hidden="true"
-        />
-      )}
+      <BackgroundMusicController
+        ref={musicRef}
+        musicUrl={settings.musicUrl}
+        onPlayingChange={setIsPlaying}
+      />
 
       {showCover && (
         <CoverGate
@@ -365,6 +332,12 @@ function InvitationContent({
         <ClosingSection settings={settings} />
       </main>
 
+      <MusicPlayer
+        isPlaying={isPlaying}
+        hasMusic={Boolean(settings.musicUrl)}
+        onToggle={handleToggleMusic}
+      />
+
       {isOpened && (
         <>
           {/* Compact Replay Intro button */}
@@ -392,12 +365,6 @@ function InvitationContent({
           >
             <Sparkles className="h-4 w-4" />
           </button>
-
-          <MusicPlayer
-            isPlaying={isPlaying}
-            hasMusic={Boolean(settings.musicUrl)}
-            onToggle={handleToggleMusic}
-          />
 
           <nav
             aria-label="Navigasi bagian undangan"
